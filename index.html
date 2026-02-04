@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome My Network</title>
+<style>
+/* ===== Body & Background ===== */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: #fff;
+    cursor: none;
+    position: relative;
+    background: radial-gradient(circle at top left, #0ff, #f0f) no-repeat, 
+                url('https://images.unsplash.com/photo-1601758173920-7b3e5e02a2a1?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat fixed;
+    background-blend-mode: overlay;
+}
+
+/* Overlay Dark Glow */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 0;
+}
+
+/* ===== Neon Glowing Header ===== */
+h1 {
+    position: relative;
+    z-index: 1;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #ff0055, #ffbb00, #00ffee, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: neonText 5s linear infinite;
+    text-align: center;
+    text-shadow: 0 0 5px #fff, 0 0 10px #ff0, 0 0 20px #0ff, 0 0 30px #f0f;
+}
+
+@keyframes neonText {
+    0% {text-shadow: 0 0 5px #fff, 0 0 10px #ff0, 0 0 20px #0ff, 0 0 30px #f0f;}
+    50% {text-shadow: 0 0 10px #ff0, 0 0 20px #0ff, 0 0 40px #f0f, 0 0 60px #ff0;}
+    100% {text-shadow: 0 0 5px #fff, 0 0 10px #ff0, 0 0 20px #0ff, 0 0 30px #f0f;}
+}
+
+/* ===== Glowing Buttons ===== */
+.button {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin: 12px;
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    background: linear-gradient(270deg, #ff0055, #ffbb00, #00ffee, #ff00ff);
+    background-size: 600% 600%;
+    animation: btnGlow 8s ease infinite;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #fff, 0 0 20px #0ff, 0 0 30px #ff0;
+}
+.button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #ff0, 0 0 40px #0ff, 0 0 60px #f0f;
+}
+@keyframes btnGlow {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* ===== Ripple Effect ===== */
+.ripple { 
+    position: absolute; 
+    border-radius: 50%; 
+    transform: scale(0); 
+    animation: rippleAnim 0.6s linear; 
+    background: rgba(255,255,255,0.7); 
+    pointer-events: none;
+}
+@keyframes rippleAnim { 
+    to { transform: scale(4); opacity: 0; } 
+}
+
+/* ===== Coding List ===== */
+#codingList {
+    position: relative;
+    z-index: 1;
+    margin-top: 15px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    animation: slideFade 0.5s forwards;
+}
+#codingList a {
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 5px #fff, 0 0 10px #0ff, 0 0 15px #f0f;
+}
+#codingList a:hover {
+    transform: translateX(10px);
+    box-shadow: 0 0 15px #0ff, 0 0 30px #ff0, 0 0 45px #f0f;
+}
+@keyframes slideFade { 
+    from {opacity: 0; transform: translateY(-20px);} 
+    to {opacity: 1; transform: translateY(0);} 
+}
+
+/* ===== Particles & Cursor Trail ===== */
+.particle, .trail { 
+    position: absolute; 
+    border-radius: 50%; 
+    pointer-events: none; 
+}
+.particle { 
+    opacity: 0.8; 
+    width: 5px; 
+    height: 5px; 
+}
+.trail { 
+    width: 12px; 
+    height: 12px; 
+    mix-blend-mode: screen; 
+    opacity: 0.8; 
+}
+
+/* ===== Floating UI Glow Boxes ===== */
+.floating-ui {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff00ff, #00ffff);
+    opacity: 0.3;
+    animation: floatUI 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes floatUI {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-30px) rotate(20deg); }
+}
+
+</style>
+</head>
+<body>
+
+<h1>Welcome My Network</h1>
+
+<a class="button" href="https://notescrafter.com" target="_blank">
+    Note Making Website
+</a>
+
+<a class="button" href="https://drive.google.com/file/d/1TplnW7i4bS1nfm33H1ECMS0uG_22znpH/view?usp=drivesdk" target="_blank">
+    CLASS-11 QUESTION (WBCHSE, 2025)
+</a>
+
+<a class="button" href="https://support.google.com/a/users/answer/13022292?hl=en" target="_blank">
+    Google Drive Desktop App Download
+</a>
+
+<div>
+    <button class="button" id="codingBtn">Free Coding Websites</button>
+    <div id="codingList">
+        <a href="https://idx.google.com" target="_blank">IDX</a>
+        <a href="https://codesandbox.io/templates" target="_blank">Code Sandbox</a>
+        <a href="https://colab.google/" target="_blank">Google Colab</a>
+        <a href="https://github.com/" target="_blank">GitHub</a>
+    </div>
+</div>
+
+<!-- Floating Neon UI Boxes -->
+<div class="floating-ui" style="top: 20%; left: 15%;"></div>
+<div class="floating-ui" style="top: 70%; left: 25%;"></div>
+<div class="floating-ui" style="top: 40%; left: 75%;"></div>
+
+<audio id="bg-music" src="YOUR_DIRECT_AUDIO_LINK_HERE" loop></audio>
+
+<script>
+// Toggle Coding List
+const codingBtn = document.getElementById('codingBtn');
+const codingList = document.getElementById('codingList');
+codingBtn.addEventListener('click', () => {
+    codingList.style.display = codingList.style.display === "flex" ? "none" : "flex";
+});
+
+// Ripple Effect on Buttons
+document.querySelectorAll('.button').forEach(btn => {
+    btn.addEventListener('click', e => {
+        const circle = document.createElement('span');
+        circle.classList.add('ripple');
+        circle.style.width = circle.style.height = Math.max(btn.offsetWidth, btn.offsetHeight) + 'px';
+        circle.style.left = e.offsetX - (btn.offsetWidth/2) + 'px';
+        circle.style.top = e.offsetY - (btn.offsetHeight/2) + 'px';
+        btn.appendChild(circle);
+        setTimeout(() => circle.remove(), 600);
+    });
+});
+
+// Particle Effect
+document.addEventListener('click', e => {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+    particle.style.left = e.pageX + 'px';
+    particle.style.top = e.pageY + 'px';
+    particle.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    particle.style.width = particle.style.height = (3 + Math.random()*6) + 'px';
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 1500);
+});
+
+// Mouse Trail
+const trailCount = 8;
+const trails = [];
+for(let i=0;i<trailCount;i++){
+    const t = document.createElement('div');
+    t.classList.add('trail');
+    document.body.appendChild(t);
+    trails.push({el: t});
+}
+document.addEventListener('mousemove', e => {
+    let x = e.clientX, y = e.clientY;
+    trails.forEach((t,i)=>{
+        setTimeout(()=>{
+            t.el.style.left = x + 'px';
+            t.el.style.top = y + 'px';
+            t.el.style.background = `hsl(${(Date.now()/10 + i*40)%360},100%,70%)`;
+        }, i*20);
+    });
+});
+
+// Background Music
+const music = document.getElementById("bg-music");
+music.volume = 0.25;
+music.play().catch(()=>{ document.addEventListener('click', ()=>music.play()); });
+</script>
+
+</body>
+</html>
